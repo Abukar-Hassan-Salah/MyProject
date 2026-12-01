@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Add a student' if mode=='create' else 'Update indicators' }} — EDU-SUPPORT{% endblock %}
+{% block crumb %}{{ 'New student' if mode=='create' else 'Update indicators' }}{% endblock %}
+{% block content %}
+<a class="backlink" href="{{ '/dashboard' if mode=='create' else '/students/' ~ student_id }}">← Back</a>
+<div class="page-heading"><div><div class="eyebrow">DATA MANAGEMENT</div><h1>{{'Add a fictional student' if mode=='create' else 'Update academic indicators'}}</h1><p>Record only the information needed for this local demonstration.</p></div></div>
+<div class="notice-banner"><span>ⓘ</span><p><b>Fictional data only.</b> Do not enter actual student records into this teaching prototype. Empty indicators produce an “Insufficient data” state, not a negative prediction.</p></div>
+<div class="panel entry-panel">{% if error %}<div class="alert error">{{error}}</div>{% endif %}<form method="post" action="{{ '/students/new' if mode=='create' else '/students/' ~ student_id ~ '/update' }}" class="entry-form"><input type="hidden" name="csrf" value="{{csrf}}">
+{% if mode=='create' %}<div class="form-section-title">01 <span>Student profile</span></div><div class="form-field"><label for="student_code">Student code</label><input id="student_code" name="student_code" value="{{values.get('student_code','')}}" placeholder="DEMO-0085" minlength="4" maxlength="30" required></div><div class="form-field"><label for="full_name">Full name</label><input id="full_name" name="full_name" value="{{values.get('full_name','')}}" placeholder="Sample student" required maxlength="120"></div><div class="form-field"><label for="programme">Programme</label><input id="programme" name="programme" value="{{values.get('programme','')}}" placeholder="Computer Science" required maxlength="120"></div><div class="form-field"><label for="cohort">Cohort</label><input id="cohort" name="cohort" value="{{values.get('cohort','')}}" placeholder="2026" required maxlength="30"></div>{% endif %}
+<div class="form-section-title">{{'02' if mode=='create' else '01'}} <span>Academic indicators</span></div><p class="form-note full">Leave any unknown measurement blank. Missing records will never be interpreted as zero activity.</p>
+{% for label,key,min,max,step,placeholder in [
+ ('Attendance (%)','attendance_pct',0,100,'0.1','e.g. 84'),
+ ('Assessment average (%)','assessment_avg',0,100,'0.1','e.g. 71'),
+ ('Missing assignments','missing_assignments',0,8,'1','e.g. 2'),
+ ('LMS active days in last 14','lms_active_days_14',0,14,'1','e.g. 7'),
+ ('Course progress (%)','course_progress_pct',0,100,'0.1','e.g. 60')
+] %}<div class="form-field"><label for="{{key}}">{{label}}</label><input type="number" id="{{key}}" name="{{key}}" min="{{min}}" max="{{max}}" step="{{step}}" placeholder="{{placeholder}}" value="{{values.get(key) if values.get(key) is not none else ''}}"></div>{% endfor %}
+<div class="form-submit"><button type="submit" class="button primary">{{'Create fictional student' if mode=='create' else 'Save new indicator snapshot'}} →</button><a class="button subtle" href="/dashboard">Cancel</a></div>
+</form></div>
+{% endblock %}

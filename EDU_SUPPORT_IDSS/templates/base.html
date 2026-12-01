@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <meta name="description" content="EDU-SUPPORT IDSS — demonstrator for academic-support advisers">
+  <title>{% block title %}EDU-SUPPORT IDSS{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css?v=textfix2">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="{% if user %}authenticated{% else %}login-view{% endif %}">
+{% if user %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/dashboard"><span class="brand-icon">✳</span><span><strong>EDU<span class="teal">SUPPORT</span></strong><small>INTELLIGENT DECISION SUPPORT</small></span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <a class="nav-item {% if active=='dashboard' %}active{% endif %}" href="/dashboard"><span class="nav-glyph">▦</span> Student overview</a>
+      <a class="nav-item {% if active=='students' %}active{% endif %}" href="/students/new"><span class="nav-glyph">＋</span> Add student</a>
+      <a class="nav-item {% if active=='sandbox' %}active{% endif %}" href="/sandbox"><span class="nav-glyph">◈</span> What-if explorer</a>
+      {% if user.role=='admin' %}<a class="nav-item {% if active=='reports' %}active{% endif %}" href="/reports"><span class="nav-glyph">▥</span> Programme reports</a>{% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="demo-callout"><span class="demo-callout-icon">ⓘ</span><div><strong>Demonstration environment</strong><p>Fictional records and synthetic model. No real student decisions.</p></div></div>
+      <div class="profile"><div class="avatar">{{ user.name[:1] }}</div><div class="profile-details"><b>{{ user.name }}</b><span>{{ user.role|capitalize }}</span></div></div>
+      <form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="logout-btn">↪ Sign out</button></form>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><button class="menu-toggle" data-toggle-menu aria-label="Toggle menu" aria-expanded="false">☰</button><div class="breadcrumb">UNIVERSITY SUPPORT <span>/</span> {% block crumb %}Overview{% endblock %}</div><div class="topbar-right"><span class="mode-pill"><span class="live-dot"></span> SYNTHETIC DEMO</span><div class="topbar-avatar">{{ user.name[:1] }}</div></div></header>
+    <main class="content">{% block content %}{% endblock %}</main>
+    <footer class="footer">EDU-SUPPORT <span>•</span> Evidence-informed support, human-approved action <span>•</span> {{ model_version }}</footer>
+  </div>
+</div>
+{% else %}
+{% block unauthenticated %}{% endblock %}
+{% endif %}
+</body>
+</html>
