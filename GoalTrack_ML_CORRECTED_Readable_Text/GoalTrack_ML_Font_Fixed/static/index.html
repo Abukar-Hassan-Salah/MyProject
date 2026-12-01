@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoalTrack ML | Research Workbench</title>
+<link rel="stylesheet" href="/static/style.css?v=FONT_FIX_2026_10_28">
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">GT</div><div><strong>GoalTrack ML</strong><small>RESEARCH WORKBENCH</small></div></div>
+ <div class="side-label">WORKSPACE</div>
+ <nav id="nav">
+   <button class="navlink active" data-page="overview">01 <span>Study overview</span></button>
+   <button class="navlink" data-page="survey">02 <span>Questionnaire</span></button>
+   <button class="navlink" data-page="tracking">03 <span>Four-week tracker</span></button>
+   <button class="navlink" data-page="datasets">04 <span>Data and exports</span></button>
+   <button class="navlink" data-page="models">05 <span>ML comparison</span></button>
+   <button class="navlink" data-page="protocol">06 <span>Research protocol</span></button>
+ </nav>
+ <div class="sidebar-bottom"><div class="statusdot">● <span>Local research prototype</span></div><p>Data remain on this computer. Use study IDs, not participant names.</p></div>
+</aside>
+<div class="main">
+ <header class="topbar"><div><span class="overline">MST6206E · RESEARCH METHODS FOR COMPUTING</span><h1 id="section-title">Research overview</h1></div><div class="header-right"><span class="pill">Chapter 3 · Quantitative ML</span></div></header>
+ <main class="content">
+ <div id="toast" role="status" aria-live="polite"></div>
+ <section class="page active" id="page-overview">
+   <div class="hero"><div><div class="eyebrow">MASTER'S RESEARCH · MOGADISHU, SOMALIA</div><h2>From everyday habits to measurable goal consistency.</h2><p>An integrated, prospective research-testing interface: baseline questionnaire, four-week goal logs, and a fair comparison of four machine-learning models.</p><button class="primary" data-jump="survey">Start a questionnaire <span>&gt;</span></button></div><div class="hero-visual"><div class="visual-icon">28d</div><div class="visual-text">BASELINE <strong>&gt;</strong> FOLLOW-UP <strong>&gt;</strong> PREDICTION</div><div class="mini-track"><span></span><span></span><span></span><span></span></div></div></div>
+   <div class="stats"><div class="stat"><small>Participants registered</small><strong id="stat-n">0</strong><span>Consented baseline records</span></div><div class="stat"><small>Follow-up duration</small><strong>28 <em>days</em></strong><span>4 weekly observation periods</span></div><div class="stat"><small>Models to compare</small><strong>4</strong><span>LR · RF · SVM · XGBoost</span></div><div class="stat"><small>Outcome threshold</small><strong>80<em>%</em></strong><span>Provisional high consistency</span></div></div>
+   <h3>Research workflow</h3><div class="tiles"><article class="tile"><div class="tile-number">01</div><h4>Baseline questionnaire</h4><p>Capture 14 proposed 1–5 habit questions and study context before follow-up.</p></article><article class="tile"><div class="tile-number">02</div><h4>Plan goal actions</h4><p>Register one concrete goal and future actions, each planned before its due date.</p></article><article class="tile"><div class="tile-number">03</div><h4>Track four weeks</h4><p>Mark each scheduled action completed (Y) or not completed (N); pending is missing, not failure.</p></article><article class="tile"><div class="tile-number">04</div><h4>Compare ML models</h4><p>Train on baseline-only features; evaluate predictions on an untouched participant holdout.</p></article></div>
+   <div class="notice"><strong>Academic safeguard:</strong> This app supports the proposed Chapter 3 methodology. It does not contain actual field data, validated questionnaire scales, or completed research findings. Demo outcomes are synthetic.</div>
+ </section>
+ <section class="page" id="page-survey">
+   <div class="panel intro"><h2>Baseline productivity questionnaire</h2><p>Complete once, before starting the four-week tracking period. Each statement is rated from 1 = Strongly disagree to 5 = Strongly agree. Draft items are <strong>not validated scales</strong>.</p></div>
+   <form id="survey-form"><div class="panel"><h3>Participant context</h3><div class="formgrid"><label>Age band<select id="age_group" required></select></label><label>Current occupation<select id="occupation" required></select></label><label>Main goal area<select id="goal_domain" required></select></label><label>Typical daily workload (1 low – 5 high)<select id="workload" required></select></label></div><label class="full-label">One concrete personal goal<input id="main_goal" maxlength="240" minlength="5" placeholder="Example: Improve spoken English through regular practice" required></label><p class="helper">Avoid full names, health diagnoses, addresses, phone numbers or sensitive personal details.</p></div>
+   <div class="panel"><h3>Productivity habits</h3><div id="questions"></div></div>
+   <div class="panel"><label class="consent"><input type="checkbox" id="consent" required><span>I confirm the participant has voluntarily consented to this research prototype and understands that data are stored locally on this computer. Consent must be obtained using an approved study information sheet.</span></label><div class="submitrow"><button class="primary" type="submit">Save baseline questionnaire</button><span class="helper">The participant ID will be shown after saving.</span></div></div></form>
+   <div id="survey-result"></div>
+ </section>
+ <section class="page" id="page-tracking">
+  <div class="panel intro"><h2>Four-week personal goal tracker</h2><p>Plan specific actions <strong>before</strong> their due date. After the scheduled day arrives, record whether each action was completed. An unanswered entry remains <strong>Pending</strong>, not No.</p></div>
+  <div class="panel"><label>Participant<select class="wide" id="tracking-person"></select></label><div id="tracking-summary" class="tracking-summary"></div></div>
+  <div class="panel"><h3>Plan a future goal action</h3><form id="plan-form" class="formgrid"><label>Due date<input type="date" id="plan-date" required></label><label>Pre-planned action<input type="text" id="plan-text" minlength="4" maxlength="180" placeholder="Practise English for 20 minutes" required></label><div class="align-end"><button type="submit" class="primary">Save planned action</button></div></form><p class="helper">You can schedule actions over the 28-day follow-up. Entering an action retrospectively is not allowed.</p></div>
+  <div class="panel"><div class="panel-head"><h3>Action log</h3><span class="smallbadge">Y = yes · N = no · Pending = unanswered</span></div><div class="tablewrap"><table><thead><tr><th>Due date</th><th>Pre-planned goal action</th><th>Status</th><th>Brief note / reason</th><th>Record</th></tr></thead><tbody id="action-body"><tr><td colspan="5">Select a participant.</td></tr></tbody></table></div><p class="helper">Completed records are locked to discourage retrospective changes. Corrections require a documented researcher audit process outside this prototype.</p></div>
+ </section>
+ <section class="page" id="page-datasets">
+   <div class="panel intro"><h2>Dataset manager</h2><p>Export local data for audit and analysis, or download synthetic CSVs to learn the required upload format.</p></div>
+   <div class="two-col"><div class="panel"><h3>Your study exports</h3><p>Questionnaire and goal-tracking data are kept in separate files. Use the participant ID to connect them.</p><a class="download" href="/api/export/questionnaires">Download: Export questionnaires (.csv)</a><a class="download" href="/api/export/tracking">Download: Export tracking logs (.csv)</a></div><div class="panel"><h3>Synthetic sample data</h3><p>These files contain generated, fictional participants. They are for testing software only.</p><a class="download" href="/api/demo/DEMO_questionnaires.csv">Download: DEMO questionnaire data</a><a class="download" href="/api/demo/DEMO_tracking.csv">Download: DEMO action tracking</a><a class="download" href="/api/demo/DEMO_combined_training_data.csv">Download: DEMO combined dataset</a></div></div>
+   <div class="panel"><h3>Data dictionary</h3><p>Baseline feature codes and meaning:</p><div class="tablewrap"><table><thead><tr><th>Code</th><th>Construct</th><th>Question / measurement</th></tr></thead><tbody id="dict-body"></tbody></table></div></div>
+ </section>
+ <section class="page" id="page-models">
+   <div class="panel intro"><h2>Machine-learning model comparison</h2><p>All four classifiers use the <strong>same 80/20 participant split</strong>. Preprocessing and hyperparameter selection occur inside cross-validation on training data only. The primary result is performance on the untouched test set.</p></div>
+   <div class="panel"><h3>Select an evaluation dataset</h3><div class="formgrid"><label>Dataset source<select id="ml-source"><option value="demo">Synthetic demonstration (280 fictional adults)</option><option value="local">Locally collected baseline + four-week logs</option><option value="paired">Upload separate questionnaire + tracker CSV files</option><option value="combined">Upload a combined participant-level CSV</option></select></label><label>High consistency cutoff<select id="ml-threshold"><option value="0.80">80% (proposed primary)</option><option value="0.70">70% (sensitivity analysis)</option><option value="0.90">90% (sensitivity analysis)</option></select></label></div>
+   <div id="upload-paired" class="file-area hidden"><label>Questionnaire CSV<input id="file-baseline" type="file" accept=".csv,text/csv"></label><label>Goal-tracking CSV<input id="file-tracking" type="file" accept=".csv,text/csv"></label></div>
+   <div id="upload-combined" class="file-area hidden"><label>Participant-level combined CSV<input id="file-combined" type="file" accept=".csv,text/csv"></label></div>
+   <div class="submitrow"><button class="primary" id="run-models">Run comparison of 4 models</button><span id="model-progress" class="helper"></span></div></div>
+   <div id="model-results"></div>
+   <div class="notice"><strong>Reporting caution:</strong> You must not present scores on synthetic data as actual Mogadishu research results. For real-world research, obtain consent and ethics approval, complete follow-up and assess sample adequacy before claiming predictive performance.</div>
+ </section>
+ <section class="page" id="page-protocol">
+   <div class="panel intro"><h2>Chapter 3 research protocol</h2><p>A transparent mapping from the proposed research methodology to this working prototype.</p></div>
+   <div class="panel"><h3>Research design</h3><div class="kv"><div>Approach<strong>Quantitative and prospective observational</strong></div><div>Study population<strong>Consenting adults aged 18+ living in Mogadishu</strong></div><div>Unit of analysis<strong>One adult, one primary goal, one 28-day outcome</strong></div><div>Questionnaire<strong>14 proposed 1–5 Likert items plus context covariates</strong></div><div>Outcome<strong>Completed planned actions ÷ total eligible planned actions</strong></div><div>Binary classes<strong>High ≥ 0.80 / Lower &lt; 0.80 (provisional)</strong></div><div>Predictive models<strong>Logistic Regression, Random Forest, SVM, XGBoost</strong></div><div>Validation<strong>20% untouched holdout and stratified training-fold CV</strong></div></div></div>
+   <div class="panel"><h3>Why the questionnaire and tracking data are separate</h3><p>A participant's productivity habits are assessed at baseline. Their later actions are recorded during four weeks. The tracking records determine the outcome label, but <strong>they are never model inputs</strong> in the main analysis. This protects against target leakage.</p><div class="pipeline"><span>Consent</span><b>→</b><span>Baseline habits</span><b>→</b><span>4-week goal log</span><b>→</b><span>Consistency ratio</span><b>→</b><span>ML comparison</span></div></div>
+   <div class="panel"><h3>Strict completeness rule</h3><p>For the main training dataset, the software requires that 28 days have passed, that at least four pre-planned actions are distributed across all four weeks, and that each included action is marked Y or N. Unanswered logs exclude a participant from the primary ML analysis rather than being treated as failure. This stricter complete-case rule can be adjusted only through a documented study protocol.</p></div>
+   <div class="panel"><h3>Assessment 3 rubric alignment</h3><div class="tablewrap"><table><thead><tr><th>Requirement</th><th>Interface evidence</th></tr></thead><tbody><tr><td>Research problem (10)</td><td>Goal consistency measurement; literature-informed predictor framework</td></tr><tr><td>Proposed research method (30)</td><td>Quantitative questionnaire + prospective tracking + train/test ML pipeline</td></tr><tr><td>Research questions (40)</td><td>Feasibility of tracking; which habits predict goal consistency; how four models compare</td></tr><tr><td>Class discussion (20)</td><td>Live interface demonstration, synthetic model evaluation, ethics and limitations</td></tr></tbody></table></div></div>
+   <div class="notice"><strong>Limits:</strong> This interface is not an ethics-approved study, a validated psychological scale, an intervention effectiveness experiment, or a deployed clinical/HR prediction service. The pilot planning-kit effectiveness must be assessed separately with an appropriate design.</div>
+ </section>
+ </main>
+</div>
+<script src="/static/app.js?v=FONT_FIX_2026_10_28"></script>
+</body></html>
