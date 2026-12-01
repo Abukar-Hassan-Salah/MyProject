@@ -1,0 +1,7 @@
+# Supported on Windows with Python 3.11 or 3.12 (use a clean virtual environment).
+streamlit>=1.37,<2
+pandas>=2.1,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+joblib>=1.3,<2
+pytest>=8,<10

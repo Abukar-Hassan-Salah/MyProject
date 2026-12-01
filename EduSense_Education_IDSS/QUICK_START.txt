@@ -1,0 +1,13 @@
+EDU-SENSE EDUCATION IDSS — FAST WINDOWS SETUP
+
+1. Install Python 3.11 or 3.12 (include Python Launcher).
+2. Unzip project to C:\Education_IDSS .
+3. Double-click 01_START_DEMO.bat
+4. Wait for the command window to show the Streamlit URL.
+5. Open http://localhost:8501
+6. For subsequent launches, double-click 02_OPEN_APP.bat
+7. For REAL OULAD model, download official files and use 03_TRAIN_REAL_OULAD.bat
+
+USE SYNTHETIC DATA FOR DEMO ONLY. NO PERSONALLY IDENTIFIABLE STUDENT RECORDS.
+
+See README.md for detailed steps and official dataset links.
